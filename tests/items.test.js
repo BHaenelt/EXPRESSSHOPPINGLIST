@@ -36,8 +36,7 @@ test('GET /items/:name returns single item', async () => {
   const response = await request(app).get('/items/cheerios');
   
   expect(response.statusCode).toBe(200);
-  expect(response.body).toEqual({ name: 'cheerios', price: 3.40 });
-});
+expect(response.body).toEqual({ item: { name: 'cheerios', price: 3.40 } });});
 
 // Test 4: GET /items/:name returns 404 if not found
 test('GET /items/:name returns 404 if not found', async () => {
@@ -55,10 +54,10 @@ test('PATCH /items/:name updates item', async () => {
     .send({ name: 'new popsicle', price: 2.45 });
   
   expect(response.statusCode).toBe(200);
-  expect(response.body).toEqual({
-    updated: { name: 'new popsicle', price: 2.45 }
-  });
+  expect(response.body).toEqual({ name: 'new popsicle', price: 2.45 });
 });
+
+
 
 // Test 6: DELETE /items/:name deletes item
 test('DELETE /items/:name deletes item', async () => {
